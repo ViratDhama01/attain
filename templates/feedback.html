@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+<div style="max-width: 500px; margin: 6rem auto; text-align: center;">
+    <div class="card"
+        style="border-top: 4px solid {% if status == 'success' %}var(--accent){% else %}var(--danger){% endif %};">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">
+            {% if status == 'success' %}✅{% else %}❌{% endif %}
+        </div>
+        <h2 style="margin-top: 0;">{{ status.capitalize() }}</h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.6;">{{ message }}</p>
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #334155;">
+            <small style="color: var(--text-muted);">Smart Attendance System | BCA Minor Project</small>
+        </div>
+    </div>
+</div>
+{% endblock %}

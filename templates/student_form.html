@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+<div style="max-width: 400px; margin: 4rem auto;">
+    <div class="card">
+        <h2 style="margin-top: 0;">Mark Attendance</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Please enter your details to validate attendance.</p>
+        <form method="POST">
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Full Name / Roll
+                    No.</label>
+                <input type="text" name="student_name" required placeholder="e.g. John Doe (BCA-001)"
+                    style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box;">
+            </div>
+            <button type="submit" class="btn btn-success" style="width: 100%;">Submit Attendance</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

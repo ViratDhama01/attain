@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+{% block content %}
+<div style="text-align: center; margin-bottom: 3rem;">
+    <h1>Live Attendance Session</h1>
+    <p style="color: var(--text-muted);">Students should scan the QR code below using their mobile devices.</p>
+</div>
+
+<div class="qr-container">
+    <div class="qr-code">
+        <img src="data:image/png;base64,{{ qr_code }}" alt="Attendance QR Code" style="width: 300px; height: 300px;">
+    </div>
+    <div style="margin-top: 1rem;">
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Cannot scan? <a
+                href="{{ request.host_url }}mark-attendance/{{ session.token }}" target="_blank"
+                style="color: var(--primary);">Click here to simulate a scan</a></p>
+    </div>
+    <div style="margin-top: 2rem;">
+        <div style="font-size: 1.5rem; color: var(--accent); font-weight: 700;">{{ count }}</div>
+        <div style="color: var(--text-muted);">Students Marked Present</div>
+    </div>
+</div>
+
+<div style="text-align: center; margin-top: 2rem;">
+    <p style="color: var(--danger);">QR Expires at: <strong>{{ session.expiry_time }}</strong></p>
+    <a href="{{ url_for('dashboard') }}" class="btn" style="background: transparent; border: 1px solid #334155;">Back to
+        Dashboard</a>
+    <button onclick="window.location.reload();" class="btn btn-success">Refresh Count</button>
+</div>
+
+<script>
+    const sessionId = {{ session.id }};
+    const countElement = document.querySelector('.qr-container .font-weight-bold') || document.querySelector('.qr-container div[style*="font-size: 1.5rem"]');
+    let currentCount = {{ count }};
+
+    function updateStats() {
+        fetch(`/api/session-stats/${sessionId}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.count !== undefined && data.count !== currentCount) {
+                    currentCount = data.count;
+                    if (countElement) {
+                        countElement.textContent = currentCount;
+                        // Simple animation trigger
+                        countElement.style.transform = "scale(1.5)";
+                        countElement.style.transition = "transform 0.3s ease";
+                        setTimeout(() => {
+                            countElement.style.transform = "scale(1)";
+                        }, 300);
+                    }
+                }
+            })
+            .catch(console.error);
+    }
+
+    // Poll every 2 seconds
+    setInterval(updateStats, 2000);
+</script>
+{% endblock %}

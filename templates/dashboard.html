@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>Teacher Dashboard</h1>
+    <form action="{{ url_for('start_session') }}" method="POST">
+        <button type="submit" class="btn">Start New Session</button>
+    </form>
+</div>
+
+<div class="stats">
+    <div class="stat-item">
+        <div class="stat-value">{{ sessions|length }}</div>
+        <div class="stat-label">Total Sessions</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-value">5 min</div>
+        <div class="stat-label">QR Validity</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3 style="margin-top: 0;">Recent Sessions</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Date/Time</th>
+                <th>Expiry</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in sessions %}
+            <tr>
+                <td>{{ s.created_at }}</td>
+                <td>{{ s.expiry_time }}</td>
+                <td><a href="{{ url_for('view_session', session_id=s.id) }}" class="btn btn-success"
+                        style="padding: 0.4rem 1rem; font-size: 0.8rem;">View QR</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
